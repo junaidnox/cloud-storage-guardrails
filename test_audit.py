@@ -30,10 +30,6 @@ class Guardrails(unittest.TestCase):
         for value, expected in [(False, "PASS"), (True, "GAP"), (0, "REVIEW"), ("false", "REVIEW")]:
             self.assertEqual(evaluate("azure", {"allowBlobPublicAccess": value})[0], expected)
 
-    def test_inheritance_needs_evidence(self):
-        for mode, expected in [("inherited", "REVIEW"), ("enforced", "PASS"), (None, "REVIEW")]:
-            self.assertEqual(evaluate("gcp", {"publicAccessPrevention": mode})[0], expected)
-
     def test_malformed_input(self):
         for data in [[], {}, [{}], [{"settings": {}, "resource": "x", "provider": "unknown"}]]:
             with self.assertRaises(ValueError):

@@ -12,13 +12,6 @@ def evaluate(provider, settings):
         expected = dict.fromkeys(BUCKET_FLAGS, True)
     elif provider == "azure":
         expected = {"allowBlobPublicAccess": False}
-    elif provider == "gcp":
-        mode = settings.get("publicAccessPrevention")
-        if mode == "enforced":
-            return "PASS", "Bucket enforces public access prevention"
-        if mode == "inherited":
-            return "REVIEW", "Check the effective organization policy"
-        return "REVIEW", "Missing or invalid publicAccessPrevention"
     else:
         raise ValueError(f"Unsupported provider {provider!r}")
 

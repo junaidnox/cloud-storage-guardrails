@@ -17,13 +17,6 @@
     }
   },
   {
-    "provider": "gcp",
-    "resource": "receipts-demo",
-    "settings": {
-      "publicAccessPrevention": "inherited"
-    }
-  },
-  {
     "provider": "huawei",
     "resource": "invoice-backups",
     "settings": {
