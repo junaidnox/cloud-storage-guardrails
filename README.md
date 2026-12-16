@@ -1,5 +1,12 @@
 # Cloud storage guardrails
 
+[![Lab checks](https://github.com/junaidnox/cloud-storage-guardrails/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/junaidnox/cloud-storage-guardrails/actions/workflows/checks.yml)
+
+```mermaid
+flowchart LR
+    Snapshot --> Provider --> Baseline --> Decision
+```
+
 Can a team document how it prevents anonymous access across three clouds? This Python tool checks an offline JSON snapshot against a conservative local baseline. It requires no cloud credentials or third-party libraries.
 
 ## Try the review

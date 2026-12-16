@@ -1,0 +1,20 @@
+[
+  {
+    "provider": "aws",
+    "resource": "catalog-media",
+    "status": "GAP",
+    "reason": "Check local setting RestrictPublicBuckets"
+  },
+  {
+    "provider": "azure",
+    "resource": "orderarchives",
+    "status": "PASS",
+    "reason": "All required local settings present"
+  },
+  {
+    "provider": "huawei",
+    "resource": "invoice-backups",
+    "status": "GAP",
+    "reason": "Check local setting IgnorePublicAcls"
+  }
+]
