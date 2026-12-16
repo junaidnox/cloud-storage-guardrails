@@ -1,6 +1,6 @@
 # Cloud storage guardrails
 
-[![Lab checks](https://github.com/junaidnox/cloud-storage-guardrails/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/junaidnox/cloud-storage-guardrails/actions/workflows/checks.yml)
+[Local verification · 6 tests](VERIFICATION.md) · [GitHub Actions runs](https://github.com/junaidnox/cloud-storage-guardrails/actions/workflows/checks.yml)
 
 ```mermaid
 flowchart LR
