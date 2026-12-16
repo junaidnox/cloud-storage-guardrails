@@ -1,0 +1,26 @@
+[
+  {
+    "provider": "aws",
+    "resource": "catalog-media",
+    "settings": {
+      "BlockPublicAcls": true,
+      "IgnorePublicAcls": true,
+      "BlockPublicPolicy": true,
+      "RestrictPublicBuckets": false
+    }
+  },
+  {
+    "provider": "azure",
+    "resource": "orderarchives",
+    "settings": {
+      "allowBlobPublicAccess": false
+    }
+  },
+  {
+    "provider": "gcp",
+    "resource": "receipts-demo",
+    "settings": {
+      "publicAccessPrevention": "inherited"
+    }
+  }
+]
