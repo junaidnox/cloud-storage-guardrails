@@ -4,12 +4,12 @@ import json
 import sys
 from pathlib import Path
 
-AWS_FLAGS = ("BlockPublicAcls", "IgnorePublicAcls", "BlockPublicPolicy", "RestrictPublicBuckets")
+BUCKET_FLAGS = ("BlockPublicAcls", "IgnorePublicAcls", "BlockPublicPolicy", "RestrictPublicBuckets")
 
 
 def evaluate(provider, settings):
-    if provider == "aws":
-        expected = dict.fromkeys(AWS_FLAGS, True)
+    if provider in ("aws", "huawei"):
+        expected = dict.fromkeys(BUCKET_FLAGS, True)
     elif provider == "azure":
         expected = {"allowBlobPublicAccess": False}
     elif provider == "gcp":

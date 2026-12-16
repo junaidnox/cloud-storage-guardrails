@@ -1,17 +1,27 @@
 import unittest
-from audit import AWS_FLAGS, audit, evaluate
+from audit import BUCKET_FLAGS, audit, evaluate
 
 
 class Guardrails(unittest.TestCase):
     def test_complete_s3(self):
-        self.assertEqual(evaluate("aws", dict.fromkeys(AWS_FLAGS, True))[0], "PASS")
+        self.assertEqual(evaluate("aws", dict.fromkeys(BUCKET_FLAGS, True))[0], "PASS")
 
     def test_each_s3_flag_matters(self):
-        for key in AWS_FLAGS:
+        for key in BUCKET_FLAGS:
             with self.subTest(key=key):
-                config = dict.fromkeys(AWS_FLAGS, True)
+                config = dict.fromkeys(BUCKET_FLAGS, True)
                 config[key] = False
                 self.assertEqual(evaluate("aws", config)[0], "GAP")
+
+    def test_obs_controls(self):
+        config = dict.fromkeys(BUCKET_FLAGS, True)
+        self.assertEqual(evaluate("huawei", config)[0], "PASS")
+        for key in BUCKET_FLAGS:
+            with self.subTest(key=key):
+                self.assertEqual(evaluate("huawei", {**config, key: False})[0], "GAP")
+                partial = config.copy()
+                del partial[key]
+                self.assertEqual(evaluate("huawei", partial)[0], "REVIEW")
 
     def test_incomplete_s3(self):
         self.assertEqual(evaluate("aws", {})[0], "REVIEW")

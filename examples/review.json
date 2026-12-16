@@ -22,5 +22,15 @@
     "settings": {
       "publicAccessPrevention": "inherited"
     }
+  },
+  {
+    "provider": "huawei",
+    "resource": "invoice-backups",
+    "settings": {
+      "BlockPublicAcls": true,
+      "IgnorePublicAcls": false,
+      "BlockPublicPolicy": true,
+      "RestrictPublicBuckets": true
+    }
   }
 ]
